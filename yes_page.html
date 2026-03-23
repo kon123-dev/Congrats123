@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeyyyyy!</title>
+    <link rel="stylesheet" href="./yes_page.css">
+</head>
+<body>
+    <div class="hearts" aria-hidden="true"></div>
+    <div class="container">
+        <h1 class="header_text">Yeyyyyy! 🎉</h1>
+        <p class="subtitle">Goodluck sa bagong journey mo!</p>
+        <div class="gif_container">
+            <img src="https://media1.tenor.com/m/RfdhdghNeEsAAAAC/yay-cinnamoroll.gif" alt="Celebration GIF">
+        </div>
+    </div>
+    <script>
+        // Generate floating hearts
+        const heartsContainer = document.querySelector('.hearts');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '🩷', '🤍'];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('span');
+            heart.classList.add('heart');
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+            heartsContainer.appendChild(heart);
+        }
+
+        // ===== CONFETTI EXPLOSION =====
+        const colors = ['#ff6b9d', '#c44569', '#ff9dbd', '#ffd93d', '#6c5ce7', '#a29bfe', '#55efc4', '#fd79a8', '#fff'];
+        function launchConfetti(count) {
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                const size = Math.random() * 10 + 5;
+                piece.style.width = size + 'px';
+                piece.style.height = size * (Math.random() * 0.6 + 0.4) + 'px';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-10px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+                piece.style.animationDelay = Math.random() * 1.5 + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+        // Burst confetti on load!
+        launchConfetti(80);
+        setTimeout(() => launchConfetti(40), 1500);
+
+        // ===== TWINKLING STARS BACKGROUND =====
+        const canvas = document.createElement('canvas');
+        canvas.classList.add('sparkle-canvas');
+        document.body.insertBefore(canvas, document.body.firstChild);
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const stars = [];
+        for (let i = 0; i < 120; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 0.5,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02 + 0.005,
+                dir: Math.random() > 0.5 ? 1 : -1
+            });
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1) s.dir = -1;
+                if (s.alpha <= 0.1) s.dir = 1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius * 3, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,200,230,${s.alpha * 0.12})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
